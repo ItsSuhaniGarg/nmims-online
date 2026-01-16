@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NMIMS Online Degree Programs</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =======================
+           Global Styles & Variables
+        ======================== */
+        :root {
+            --primary-blue: #355C94;
+            --soft-bg: #E3E4F3;
+            --accent-grey: #8E96A0;
+            --dark-grey: #7C7C7C;
+            --medium-grey: #747474;
+            --light-grey: #ACACAC;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--soft-bg);
+            color: var(--medium-grey);
+            line-height: 1.7;
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+
+        p {
+            margin-top: 10px;
+            font-size: 15px;
+        }
+
+        section {
+            padding: 80px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--dark-grey);
+        }
+
+        /* =======================
+           Hero Section
+        ======================== */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-blue), var(--soft-bg));
+            color: var(--white);
+            text-align: center;
+            padding: 120px 8%;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            color: var(--white);
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 800px;
+            margin: 20px auto 40px;
+            color: #f2f2f2;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .hero-buttons a {
+            text-decoration: none;
+            padding: 14px 32px;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--white);
+            color: var(--primary-blue);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary {
+            border: 2px solid var(--white);
+            color: var(--white);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255,255,255,0.15);
+        }
+
+        /* =======================
+           Introduction
+        ======================== */
+        .intro {
+            background-color: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            max-width: 1000px;
+            margin: -60px auto 0;
+            padding: 60px;
+        }
+
+        /* =======================
+           Courses Offered
+        ======================== */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 30px;
+        }
+
+        .course-card {
+            background-color: var(--white);
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent, rgba(53,92,148,0.08));
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .course-card:hover::before {
+            opacity: 1;
+        }
+
+        .course-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .course-icon {
+            font-size: 34px;
+            margin-bottom: 15px;
+            color: var(--primary-blue);
+        }
+
+        /* =======================
+           Eligibility Criteria
+        ======================== */
+        .eligibility {
+            background-color: var(--soft-bg);
+        }
+
+        .eligibility-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .eligibility-box {
+            background-color: var(--white);
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+        }
+
+        .eligibility-box ul {
+            margin-top: 15px;
+            list-style: none;
+        }
+
+        .eligibility-box li {
+            margin-bottom: 10px;
+        }
+
+        .eligibility-box li::before {
+            content: "✔ ";
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+
+        /* =======================
+           Admission Process
+        ======================== */
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .step {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .step span {
+            display: inline-block;
+            background-color: var(--primary-blue);
+            color: var(--white);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            line-height: 45px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        /* =======================
+           Fee Structure
+        ======================== */
+        .fee-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+        }
+
+        .fee-table th,
+        .fee-table td {
+            padding: 18px;
+            text-align: left;
+        }
+
+        .fee-table th {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .fee-table tr:nth-child(even) {
+            background-color: #f5f6fb;
+        }
+
+        /* =======================
+           EMI Options
+        ======================== */
+        .emi {
+            background: linear-gradient(135deg, var(--primary-blue), var(--soft-bg));
+            color: var(--white);
+            border-radius: 20px;
+            padding: 60px;
+            text-align: center;
+        }
+
+        /* =======================
+           Benefits
+        ======================== */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+        }
+
+        .benefit {
+            background-color: var(--white);
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        /* =======================
+           Conclusion
+        ======================== */
+        .conclusion {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .conclusion h2 {
+            color: var(--white);
+        }
+
+        /* =======================
+           FAQs
+        ======================== */
+        .faq-item {
+            background-color: var(--white);
+            border-radius: 14px;
+            margin-bottom: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+
+        .faq-item input {
+            display: none;
+        }
+
+        .faq-item label {
+            display: block;
+            padding: 20px;
+            font-weight: 500;
+            cursor: pointer;
+            color: var(--primary-blue);
+        }
+
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            padding: 0 20px;
+            transition: max-height 0.4s ease;
+        }
+
+        .faq-item input:checked ~ .faq-content {
+            max-height: 300px;
+            padding-bottom: 20px;
+        }
+
+        /* =======================
+           Responsive Adjustments
+        ======================== */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            section {
+                padding: 60px 6%;
+            }
+
+            .intro {
+                padding: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>NMIMS Online Degree Programs</h1>
+        <p>Flexible, UGC-approved online degrees designed for ambitious learners seeking academic excellence, career growth, and industry relevance—anytime, anywhere.</p>
+        <div class="hero-buttons">
+    <a href="https://online.nmims.edu/" class="btn-primary" target="_blank" rel="noopener noreferrer">
+        Apply Now
+    </a>
+    <a href="https://distanceeducationschool.com/" class="btn-secondary" target="_blank" rel="noopener noreferrer">
+        Download Brochure
+    </a>
+</div>
+    </section>
+
+    <!-- Introduction -->
+    <section>
+        <div class="intro">
+            <h2>About NMIMS Global Access School for Continuing Education</h2>
+            <p>
+                NMIMS Global Access School for Continuing Education (NGA-SCE) is a premier institution under the 
+                Narsee Monjee Institute of Management Studies, a globally respected university known for academic rigor 
+                and innovation. With decades of excellence in higher education, NMIMS has consistently ranked among 
+                India’s top universities and is recognized for delivering industry-aligned programs.
+            </p>
+            <p>
+                The online degree programs offered by <a href="https://distanceeducationschool.com/university/nmims-university">NMIMS Online</a> are designed to provide learners with the same academic 
+                depth, faculty expertise, and credibility as on-campus programs, while offering the flexibility required 
+                by working professionals, entrepreneurs, and modern students. Advanced digital platforms, interactive 
+                learning resources, and continuous academic support ensure a rich and engaging online education experience.
+            </p>
+        </div>
+    </section>
+
+    <!-- Courses Offered -->
+    <section>
+        <div class="section-title">
+            <h2>Courses Offered</h2>
+            <p>A wide range of future-ready online programs designed to meet evolving industry demands.</p>
+        </div>
+
+        <div class="courses-grid">
+            <div class="course-card">
+                <div class="course-icon">🎓</div>
+                <h3>Online MBA</h3>
+                <p>A comprehensive management program focusing on leadership, strategy, and real-world business challenges.</p>
+            </div>
+            <div class="course-card">
+                <div class="course-icon">📊</div>
+                <h3>Online BBA</h3>
+                <p>Build a strong foundation in business administration, management principles, and organizational skills.</p>
+            </div>
+            <div class="course-card">
+                <div class="course-icon">💼</div>
+                <h3>Online B.Com</h3>
+                <p>Gain in-depth knowledge of finance, accounting, taxation, and commerce practices.</p>
+            </div>
+            <div class="course-card">
+                <div class="course-icon">📈</div>
+                <h3>Data Science</h3>
+                <p>Develop analytical and technical skills to work with big data, machine learning, and insights.</p>
+            </div>
+            <div class="course-card">
+                <div class="course-icon">📉</div>
+                <h3>Business Analytics</h3>
+                <p>Learn data-driven decision-making, predictive modeling, and analytical problem-solving.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Eligibility Criteria -->
+    <section class="eligibility">
+        <div class="section-title">
+            <h2>Eligibility Criteria</h2>
+            <p>Clear and transparent eligibility requirements for undergraduate and postgraduate programs.</p>
+        </div>
+
+        <div class="eligibility-grid">
+            <div class="eligibility-box">
+                <h3>Undergraduate Programs</h3>
+                <ul>
+                    <li>10+2 or equivalent from a recognized board</li>
+                    <li>Minimum qualifying marks as specified by NMIMS</li>
+                    <li>Basic proficiency in English</li>
+                </ul>
+            </div>
+            <div class="eligibility-box">
+                <h3>Postgraduate Programs</h3>
+                <ul>
+                    <li>Graduation from a recognized university</li>
+                    <li>Relevant work experience (preferred for MBA)</li>
+                    <li>Meeting program-specific academic criteria</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admission Process -->
+    <section>
+        <div class="section-title">
+            <h2>Admission Process</h2>
+            <p>A simple and transparent admission journey designed for your convenience.</p>
+        </div>
+
+        <div class="process-steps">
+            <div class="step">
+                <span>1</span>
+                <p>Online Application Submission</p>
+            </div>
+            <div class="step">
+                <span>2</span>
+                <p>Document Verification</p>
+            </div>
+            <div class="step">
+                <span>3</span>
+                <p>Fee Payment</p>
+            </div>
+            <div class="step">
+                <span>4</span>
+                <p>Enrollment Confirmation</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fee Structure -->
+    <section>
+        <div class="section-title">
+            <h2>Fee Structure</h2>
+            <p>Transparent and competitive program fees with flexible payment options.</p>
+        </div>
+
+        <table class="fee-table">
+            <tr>
+                <th>Program</th>
+                <th>Total Fee (INR)</th>
+            </tr>
+            <tr>
+                <td>Online MBA</td>
+                <td>₹1,60,000</td>
+            </tr>
+            <tr>
+                <td>Online BBA</td>
+                <td>₹1,20,000</td>
+            </tr>
+            <tr>
+                <td>Online B.Com</td>
+                <td>₹1,10,000</td>
+            </tr>
+            <tr>
+                <td>Data Science</td>
+                <td>₹1,50,000</td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- EMI Options -->
+    <section>
+        <div class="emi">
+            <h2>Easy EMI Options Available</h2>
+            <p>
+                NMIMS Online programs offer flexible EMI and no-cost installment plans, making quality education 
+                accessible without financial burden. Learners can spread fees across manageable monthly payments 
+                while focusing on academic success.
+            </p>
+        </div>
+    </section>
+
+    <!-- Benefits -->
+    <section>
+        <div class="section-title">
+            <h2>Why Choose NMIMS Online?</h2>
+            <p>Key advantages that set NMIMS online degrees apart.</p>
+        </div>
+
+        <div class="benefits-grid">
+            <div class="benefit">
+                <h4>Flexible Learning</h4>
+                <p>Study at your own pace with anytime access to learning materials.</p>
+            </div>
+            <div class="benefit">
+                <h4>Industry-Aligned Curriculum</h4>
+                <p>Programs designed in collaboration with industry experts.</p>
+            </div>
+            <div class="benefit">
+                <h4>Placement Support</h4>
+                <p>Career guidance and placement assistance for professional growth.</p>
+            </div>
+            <div class="benefit">
+                <h4>Strong Alumni Network</h4>
+                <p>Join a global network of NMIMS alumni across industries.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conclusion -->
+    <section class="conclusion">
+        <h2>Start Your Academic Journey with NMIMS</h2>
+        <p>
+            Take the next step toward career advancement with NMIMS Online Degree Programs. 
+            Experience world-class education, flexible learning, and the credibility of one of India’s 
+            most respected universities. Enroll today and unlock your potential.
+        </p>
+    </section>
+
+    <!-- FAQs -->
+    <section>
+        <div class="section-title">
+            <h2>Frequently Asked Questions</h2>
+            <p>Answers to common queries about NMIMS online programs.</p>
+        </div>
+
+        <div class="faq-item">
+            <input type="checkbox" id="faq1">
+            <label for="faq1">Are NMIMS online degrees UGC approved?</label>
+            <div class="faq-content">
+                <p>Yes, NMIMS online degree programs are UGC-approved and recognized across India.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <input type="checkbox" id="faq2">
+            <label for="faq2">Can working professionals enroll?</label>
+            <div class="faq-content">
+                <p>Absolutely. The programs are designed specifically for working professionals.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <input type="checkbox" id="faq3">
+            <label for="faq3">Are EMI options available?</label>
+            <div class="faq-content">
+                <p>Yes, flexible EMI and no-cost EMI options are available.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <input type="checkbox" id="faq4">
+            <label for="faq4">Is placement support provided?</label>
+            <div class="faq-content">
+                <p>NMIMS offers career services and placement support to enrolled students.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <input type="checkbox" id="faq5">
+            <label for="faq5">How are online classes conducted?</label>
+            <div class="faq-content">
+                <p>Classes are conducted through an advanced digital learning platform with recorded and live sessions.</p>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
